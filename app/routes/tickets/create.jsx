@@ -15,12 +15,12 @@ export default function CreateTicket() {
   const [success, setSuccess] = useState("");
 
   useEffect(() => {
-      const session = localStorage.getItem("ticketapp_session");
-      if (!session) {
-        navigate("/auth/login");
-        return;
-      }
-    }, [navigate]);
+    const session = localStorage.getItem("ticketapp_session");
+    if (!session) {
+      navigate("/auth/login");
+      return;
+    }
+  }, [navigate]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -32,7 +32,6 @@ export default function CreateTicket() {
     setError("");
     setSuccess("");
 
-    // Basic validation
     if (!formData.title.trim()) {
       return setError("Title is required.");
     }
@@ -40,11 +39,9 @@ export default function CreateTicket() {
       return setError("Invalid status value.");
     }
 
-    // Retrieve existing tickets
     const existingTickets =
       JSON.parse(localStorage.getItem("ticketapp_tickets")) || [];
 
-    // Create new ticket object
     const newTicket = {
       id: Date.now(),
       title: formData.title.trim(),
@@ -53,7 +50,6 @@ export default function CreateTicket() {
       status: formData.status,
     };
 
-    // Save to localStorage
     const updatedTickets = [...existingTickets, newTicket];
     localStorage.setItem("ticketapp_tickets", JSON.stringify(updatedTickets));
 
@@ -65,7 +61,6 @@ export default function CreateTicket() {
       status: "open",
     });
 
-    // Redirect to ticket list after short delay
     setTimeout(() => navigate("/tickets"), 1000);
   };
 
@@ -77,8 +72,7 @@ export default function CreateTicket() {
 
         <main className="flex-1 p-6 flex justify-center">
           <div className="w-full max-w-[1440px]">
-            {/* Header */}
-            <div className="mb-6 flex items-center justify-between">
+            <section className="mb-6 flex items-center justify-between">
               <div>
                 <h1 className="text-2xl font-semibold text-gray-800">
                   Create New Ticket
@@ -87,10 +81,9 @@ export default function CreateTicket() {
                   Fill in the details below to add a new ticket.
                 </p>
               </div>
-            </div>
+            </section>
 
-            {/* Form Container */}
-            <div className="bg-white border rounded-2xl shadow-sm p-6 max-w-2xl">
+            <section className="bg-white border rounded-2xl shadow-sm p-6 max-w-2xl">
               {error && (
                 <div className="mb-4 bg-red-50 text-red-700 px-4 py-2 rounded-md">
                   {error}
@@ -112,6 +105,7 @@ export default function CreateTicket() {
                     name="title"
                     value={formData.title}
                     onChange={handleChange}
+                    data-testid="test-ticket-title"
                     className="w-full border rounded-lg p-2.5 focus:ring-2 focus:ring-orange-500 outline-none"
                     placeholder="Enter ticket title"
                   />
@@ -125,6 +119,7 @@ export default function CreateTicket() {
                     name="description"
                     value={formData.description}
                     onChange={handleChange}
+                    data-testid="test-ticket-description"
                     rows="4"
                     className="w-full border rounded-lg p-2.5 focus:ring-2 focus:ring-orange-500 outline-none"
                     placeholder="Enter ticket description"
@@ -140,6 +135,7 @@ export default function CreateTicket() {
                       name="priority"
                       value={formData.priority}
                       onChange={handleChange}
+                      data-testid="test-ticket-priority"
                       className="w-full border rounded-lg p-2.5 focus:ring-2 focus:ring-orange-500 outline-none"
                     >
                       <option value="Low">Low</option>
@@ -156,6 +152,7 @@ export default function CreateTicket() {
                       name="status"
                       value={formData.status}
                       onChange={handleChange}
+                      data-testid="test-ticket-status"
                       className="w-full border rounded-lg p-2.5 focus:ring-2 focus:ring-orange-500 outline-none"
                     >
                       <option value="open">Open</option>
@@ -169,6 +166,7 @@ export default function CreateTicket() {
                   <button
                     type="button"
                     onClick={() => navigate("/tickets")}
+                    data-testid="test-submit-button"
                     className="mr-3 px-5 py-2.5 rounded-lg border text-gray-700 hover:bg-gray-100"
                   >
                     Cancel
@@ -181,7 +179,7 @@ export default function CreateTicket() {
                   </button>
                 </div>
               </form>
-            </div>
+            </section>
           </div>
         </main>
       </div>

@@ -5,7 +5,7 @@ export default function Topbar() {
     <header className="bg-white shadow-sm p-4 flex justify-between items-center">
       <h1 className="text-lg font-semibold text-gray-800">Dashboard</h1>
       <div className="flex items-center gap-3">
-        <span className="text-gray-700 font-medium">Hello, Admin 👋</span>
+        <span className="text-gray-700 font-medium">Hello, 👋</span>
         <img
           src="https://i.pravatar.cc/40"
           alt="User"

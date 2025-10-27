@@ -18,12 +18,12 @@ export default function Login() {
       return;
     }
 
-    localStorage.setItem("ticketin_session", JSON.stringify({ email }));
+    localStorage.setItem("ticketapp_session", JSON.stringify({ email }));
     navigate("/dashboard");
   };
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-gradient-to-br from-orange-50 to-white">
+    <main className="flex items-center justify-center min-h-screen bg-linear-to-br from-orange-50 to-white">
       <section className="bg-white shadow-lg rounded-2xl p-8 w-full max-w-md">
         <h2 className="text-2xl font-bold text-center text-orange-600 mb-6">
           Login to TicketIn
@@ -68,6 +68,6 @@ export default function Login() {
           </Link>
         </p>
       </section>
-    </div>
+    </main>
   );
 }

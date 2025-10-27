@@ -5,20 +5,24 @@ export default function Signup() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-  const [error, setError] = useState("");
+  const [error, setError] = useState({
+    email: "",
+    password: "",
+    confirmPassword: "",
+  });
   const navigate = useNavigate();
 
   const handleSubmit = (e) => {
     e.preventDefault();
 
     if (password !== confirmPassword) {
-      setError("Passwords do not match");
+      setError({ email: "", password: "", confirmPassword: "Passwords do not match" });
       return;
     }
 
     const users = JSON.parse(localStorage.getItem("ticketapp_users")) || [];
     if (users.find((u) => u.email === email)) {
-      setError("Email already exists");
+      setError({ email: "Email already exist", password: "", confirmPassword: "" });
       return;
     }
 
@@ -30,16 +34,11 @@ export default function Signup() {
   };
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-gradient-to-br from-orange-50 to-white">
+    <main className="flex items-center justify-center min-h-screen bg-linear-to-br from-orange-50 to-white">
       <div className="bg-white shadow-lg rounded-2xl p-8 w-full max-w-md">
         <h2 className="text-2xl font-bold text-center text-orange-600 mb-6">
           Create an Account
         </h2>
-        {error && (
-          <div className="bg-red-100 text-red-600 p-3 mb-4 rounded-lg text-sm">
-            {error}
-          </div>
-        )}
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
             <label className="block text-sm font-medium mb-1">Email</label>
@@ -48,8 +47,19 @@ export default function Signup() {
               className="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-orange-500"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+              data-testid="test-email-input"
+              aria-describedby="email-error"
               required
             />
+            {error.email && (
+              <span
+                id="email-error"
+                data-testid="test-email-error"
+                 className="text-red-600 p-2 mt-4 text-sm"
+              >
+                ${error.email}
+              </span>
+            )}
           </div>
           <div>
             <label className="block text-sm font-medium mb-1">Password</label>
@@ -58,8 +68,17 @@ export default function Signup() {
               className="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-orange-500"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
+              data-testid="test-password-input"
+              aria-describedby="password-error"
               required
             />
+            {error.password && (
+              <span
+                id="password-error"
+                data-testid="test-password-error"
+                 className="text-red-600 p-2 mt-4 text-sm"
+              >${error.password}</span>
+            )}
           </div>
           <div>
             <label className="block text-sm font-medium mb-1">
@@ -70,8 +89,17 @@ export default function Signup() {
               className="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-orange-500"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
+              data-testid="test-confirmpassword-input"
+              aria-describedby="confirmpassword-error"
               required
             />
+            {error.confirmPassword && (
+              <span
+                id="confirmpassword-error"
+                data-testid="test-confirmpassword-error"
+                 className="text-red-600 p-2 mt-4 text-sm"
+              >${error.confirmPassword}</span>
+            )}
           </div>
           <button
             type="submit"
@@ -87,6 +115,6 @@ export default function Signup() {
           </Link>
         </p>
       </div>
-    </div>
+    </main>
   );
 }
