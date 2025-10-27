@@ -10,7 +10,7 @@ export default function Login() {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    const users = JSON.parse(localStorage.getItem("ticketin_users")) || [];
+    const users = JSON.parse(localStorage.getItem("ticketapp_users")) || [];
     const user = users.find((u) => u.email === email && u.password === password);
 
     if (!user) {

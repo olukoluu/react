@@ -5,18 +5,17 @@ export default function Sidebar() {
   const navigate = useNavigate();
 
   const handleLogout = () => {
-    localStorage.removeItem("user");
-    navigate("/login");
+    localStorage.removeItem("ticketapp_session");
+    navigate("/auth/login");
   };
 
   const links = [
     { to: "/dashboard", label: "Dashboard" },
-    // { to: "/tickets", label: "Tickets" },
-    { to: "/settings", label: "Settings" },
+    { to: "/tickets", label: "Tickets" },
   ];
 
   return (
-    <aside className="w-64 bg-white border-r h-screen p-6 hidden md:flex flex-col justify-between">
+    <aside className="w-64 sticky top-0 bg-white border-r h-screen p-6 hidden md:flex flex-col justify-between">
       <div>
         <h2 className="text-2xl font-bold mb-8">TicketIn</h2>
         <nav className="space-y-4">

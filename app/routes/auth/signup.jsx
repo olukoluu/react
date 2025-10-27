@@ -16,15 +16,15 @@ export default function Signup() {
       return;
     }
 
-    const users = JSON.parse(localStorage.getItem("ticketin_users")) || [];
+    const users = JSON.parse(localStorage.getItem("ticketapp_users")) || [];
     if (users.find((u) => u.email === email)) {
       setError("Email already exists");
       return;
     }
 
     users.push({ email, password });
-    localStorage.setItem("ticketin_users", JSON.stringify(users));
-    localStorage.setItem("ticketin_session", JSON.stringify({ email }));
+    localStorage.setItem("ticketapp_users", JSON.stringify(users));
+    localStorage.setItem("ticketapp_session", JSON.stringify({ email }));
 
     navigate("/dashboard");
   };
